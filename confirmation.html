@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Заявка принята — Приморские Бани</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="page-standalone page-confirmation">
+
+  <main class="confirmation-page">
+    <div class="confirmation-card" id="confirmation-summary">
+      <div class="confirmation-card__check" aria-hidden="true">✓</div>
+      <h1>Заявка принята</h1>
+      <p class="confirmation-card__lead">Спасибо! Администратор свяжется с вами для подтверждения брони.</p>
+
+      <dl class="confirmation-summary">
+        <dt>Имя</dt>
+        <dd id="confirm-name">—</dd>
+
+        <dt>Телефон</dt>
+        <dd id="confirm-phone">—</dd>
+
+        <dt>Дата</dt>
+        <dd id="confirm-date">—</dd>
+
+        <dt>Время</dt>
+        <dd id="confirm-time">—</dd>
+
+        <dt>Этаж</dt>
+        <dd id="confirm-floor">—</dd>
+
+        <dt>Гостей</dt>
+        <dd id="confirm-guests">—</dd>
+      </dl>
+
+      <p class="confirmation-card__ticket">№ заявки: <span id="confirm-ticket">—</span></p>
+
+      <a href="index.html" class="confirmation-card__back">На главную</a>
+    </div>
+  </main>
+
+  <nav class="nav" aria-label="Основная навигация">
+    <a href="index.html" class="nav-link">Главная</a>
+    <a href="floors.html" class="nav-link">Этажи</a>
+    <a href="pricing.html" class="nav-link">Цены</a>
+    <a href="booking.html" class="nav-link nav-link--call">Записаться</a>
+  </nav>
+
+  <script src="js/booking.js"></script>
+</body>
+</html>

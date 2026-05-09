@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Записаться — Приморские Бани</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="page-standalone page-booking">
+
+  <main class="booking-page">
+    <div class="booking-card">
+      <h1>Записаться</h1>
+      <p class="booking-card__lead">Оставьте заявку — администратор подтвердит бронирование в течение 15 минут.</p>
+
+      <form id="booking-form" class="booking-form" novalidate>
+        <div class="booking-form__field">
+          <label for="bf-name">Имя</label>
+          <input id="bf-name" name="name" type="text" autocomplete="name" required placeholder="Иван Иванов">
+        </div>
+
+        <div class="booking-form__field">
+          <label for="bf-phone">Телефон</label>
+          <input id="bf-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+7 999 000-00-00">
+        </div>
+
+        <div class="booking-form__field">
+          <label for="bf-date">Дата визита</label>
+          <input id="bf-date" name="date" type="date" required>
+        </div>
+
+        <div class="booking-form__field">
+          <label for="bf-time">Время</label>
+          <input id="bf-time" name="time" type="time" required>
+        </div>
+
+        <div class="booking-form__field">
+          <label for="bf-floor">Этаж</label>
+          <select id="bf-floor" name="floor" required>
+            <option value="1 этаж — спа и бассейны">1 этаж — спа и бассейны</option>
+            <option value="2 этаж — гастрономия">2 этаж — гастрономия</option>
+            <option value="3 этаж — камерный отдых">3 этаж — камерный отдых</option>
+            <option value="4 этаж — бар и сауны">4 этаж — бар и сауны</option>
+          </select>
+        </div>
+
+        <div class="booking-form__field">
+          <label for="bf-guests">Гостей</label>
+          <select id="bf-guests" name="guests" required>
+            <option value="1">1</option>
+            <option value="2" selected>2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5+">5 и больше</option>
+          </select>
+        </div>
+
+        <button type="submit" class="booking-form__submit">Отправить заявку</button>
+      </form>
+    </div>
+  </main>
+
+  <nav class="nav" aria-label="Основная навигация">
+    <a href="index.html" class="nav-link">Главная</a>
+    <a href="floors.html" class="nav-link">Этажи</a>
+    <a href="pricing.html" class="nav-link">Цены</a>
+    <a href="booking.html" class="nav-link nav-link--call is-current">Записаться</a>
+  </nav>
+
+  <script src="js/booking.js"></script>
+</body>
+</html>

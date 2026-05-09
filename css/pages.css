@@ -1,0 +1,444 @@
+/* ============================================
+   Многостраничная версия — общие добавки
+   ============================================ */
+
+/* Перебиваем Bootstrap .nav / .nav-link на pricing-странице */
+.nav.nav {
+  flex-wrap: nowrap;
+  list-style: none;
+  margin-bottom: 0;
+}
+
+.nav .nav-link {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  text-decoration: none;
+}
+
+/* Активная страница — тёмная пилюля */
+.nav .nav-link.is-current {
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: #171717;
+  color: #ffffff;
+  box-shadow: 0 12px 30px rgba(23, 23, 23, 0.18);
+}
+
+.nav .nav-link.is-current:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+  background: #000000;
+}
+
+/* CTA «Записаться» — розовая пилюля с тёмным текстом (перекрывает .is-current) */
+.nav .nav-link--call,
+.nav .nav-link--call.is-current {
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: #FACFFC;
+  color: #171717;
+  box-shadow: 0 12px 30px rgba(250, 207, 252, 0.45);
+}
+
+.nav .nav-link--call:hover,
+.nav .nav-link--call.is-current:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+  background: #F5B8F8;
+  color: #000000;
+}
+
+/* На отдельных страницах секция перестаёт быть на весь экран */
+.page-standalone .page-section--screen {
+  height: auto;
+  min-height: 100vh;
+}
+
+/* ============================================
+   Floors page — статичная Grid-раскладка
+   ============================================ */
+.floors-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-auto-rows: auto;
+  align-items: start;
+  gap: clamp(24px, 3vw, 48px);
+  width: min(1440px, 92vw);
+  margin: 0 auto;
+  padding: clamp(48px, 8vh, 96px) 0 clamp(120px, 14vh, 160px);
+}
+
+.floors-grid__title {
+  grid-column: 1 / -1;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 6vw, 96px);
+  text-align: center;
+  color: var(--text-primary);
+  margin-bottom: 24px;
+}
+
+.floors-grid__card {
+  position: static;
+  grid-column: span 6;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 16px;
+  padding: 32px;
+  background: var(--card-bg);
+  border-radius: var(--card-radius);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.floors-grid__media {
+  width: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ECECEC 0%, #F8F8F8 100%);
+}
+
+.floors-grid__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.floors-grid__card-title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 48px);
+  color: var(--text-primary);
+}
+
+.floors-grid__summary {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.floors-grid__list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.floors-grid__list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.floors-grid__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FACFFC;
+}
+
+@media (max-width: 900px) {
+  .floors-grid__card {
+    grid-column: span 12;
+  }
+}
+
+/* ============================================
+   Pricing page — поверх Bootstrap-сетки
+   ============================================ */
+.pricing-page {
+  padding: clamp(48px, 8vh, 96px) 0 clamp(120px, 14vh, 160px);
+  background: var(--bg);
+}
+
+.pricing-page h1 {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 6vw, 96px);
+  text-align: center;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+
+.pricing-page__lead {
+  text-align: center;
+  font-size: 18px;
+  color: var(--text-secondary);
+  margin-bottom: 48px;
+}
+
+.tariff-card {
+  background: var(--card-bg);
+  border-radius: 32px;
+  padding: 28px 28px 16px;
+  height: 100%;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tariff-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(39, 39, 39, 0.08);
+}
+
+.tariff-card__badge {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #FACFFC;
+  color: var(--text-dark);
+}
+
+.tariff-card__title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--text-primary);
+}
+
+.tariff-card__time {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.tariff-card__price {
+  margin-top: auto;
+  font-family: var(--font-display);
+  font-size: 36px;
+  line-height: 1;
+  color: var(--text-dark);
+}
+
+.tariff-card__note {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.tariff-section-title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 40px);
+  margin: 48px 0 20px;
+  color: var(--text-primary);
+}
+
+/* ============================================
+   Booking page
+   ============================================ */
+.booking-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(48px, 8vh, 96px) 24px clamp(120px, 14vh, 160px);
+  min-height: 100vh;
+}
+
+.booking-card {
+  width: min(720px, 100%);
+  background: var(--card-bg);
+  border-radius: 40px;
+  padding: clamp(32px, 5vw, 56px);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.booking-card h1 {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 72px);
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.booking-card__lead {
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+  font-size: 16px;
+}
+
+.booking-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.booking-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.booking-form__field--full {
+  grid-column: 1 / -1;
+}
+
+.booking-form label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.booking-form input,
+.booking-form select {
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(39, 39, 39, 0.1);
+  border-radius: 14px;
+  padding: 14px 16px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.booking-form input:focus,
+.booking-form select:focus {
+  outline: none;
+  border-color: #272727;
+  background: #fff;
+}
+
+.booking-form__submit {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+  padding: 16px 32px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background: #272727;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.booking-form__submit:hover {
+  background: #414141;
+}
+
+.booking-form__submit:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 600px) {
+  .booking-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================
+   Confirmation page
+   ============================================ */
+.confirmation-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(48px, 8vh, 96px) 24px clamp(120px, 14vh, 160px);
+  min-height: 100vh;
+}
+
+.confirmation-card {
+  width: min(720px, 100%);
+  text-align: center;
+  background: var(--card-bg);
+  border-radius: 40px;
+  padding: clamp(40px, 6vw, 72px);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.confirmation-card__check {
+  width: 96px;
+  height: 96px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  background: #FACFFC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  color: #272727;
+}
+
+.confirmation-card h1 {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 64px);
+  margin-bottom: 12px;
+  color: var(--text-primary);
+}
+
+.confirmation-card__lead {
+  color: var(--text-secondary);
+  margin-bottom: 32px;
+  font-size: 17px;
+}
+
+.confirmation-summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 24px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 24px;
+  padding: 24px;
+  margin-bottom: 32px;
+}
+
+.confirmation-summary dt {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.confirmation-summary dd {
+  font-size: 16px;
+  color: var(--text-primary);
+  font-weight: 500;
+  margin: 0;
+}
+
+.confirmation-card__ticket {
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: 0.08em;
+  color: var(--text-dark);
+  margin-bottom: 32px;
+}
+
+.confirmation-card__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  background: #272727;
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+
+.confirmation-card__back:hover {
+  background: #414141;
+}
+
+@media (max-width: 600px) {
+  .confirmation-summary {
+    grid-template-columns: 1fr;
+  }
+}
